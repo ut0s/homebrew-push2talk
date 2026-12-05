@@ -12,6 +12,9 @@ Enable Dictation in System Settings → Keyboard and set its shortcut to right C
 Grant Push2Talk Accessibility permission and complete setup in the menu bar.
 The app settings support other double-press Dictation shortcuts.
 
+On Apple Silicon with macOS 14 or later, Homebrew installs `uv` as a dependency for
+setting up the optional Whisper and Qwen3-ASR engines.
+
 ## First launch
 
 Ad-hoc builds are not notarized by Apple and macOS may block downloaded copies.

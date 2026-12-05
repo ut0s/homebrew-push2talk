@@ -1,6 +1,6 @@
 cask "push2talk" do
-  version "0.1.7"
-  sha256 "8cb1931ddc382a7d12b9fb26456cec74312b7d6f1f6ab0a7c0c06a9ca39fa201"
+  version "0.1.8"
+  sha256 "b548db0d69676bd1d011af63915211b10b4eed316b3c7a4b6eec00fcb0f07cf9"
 
   url "https://github.com/ut0s/homebrew-push2talk/releases/download/v#{version}/Push2Talk-#{version}.zip"
   name "Push2Talk"
@@ -13,6 +13,12 @@ cask "push2talk" do
   end
 
   depends_on macos: :ventura
+  on_arm do
+    on_sonoma :or_newer do
+      depends_on formula: "uv"
+    end
+  end
+
   app "Push2Talk.app"
 
   zap trash: "~/Library/Preferences/com.ut0s.Push2Talk.plist"
