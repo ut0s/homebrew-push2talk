@@ -41,5 +41,24 @@ brew update
 brew upgrade --cask push2talk
 ```
 
+## Development builds
+
+`push2talk@dev` provides prerelease snapshots versioned by UTC build time
+(`YYYY.MM.DD.HHMMSS`). It installs the same Push2Talk.app and shares its settings,
+so uninstall the stable cask first:
+
+```sh
+brew uninstall --cask push2talk
+brew install --cask ut0s/push2talk/push2talk@dev
+```
+
+Update with `brew update && brew upgrade --cask push2talk@dev`.
+To return to the stable version:
+
+```sh
+brew uninstall --cask push2talk@dev
+brew install --cask ut0s/push2talk/push2talk
+```
+
 If Accessibility permission stops working after an update, re-register Push2Talk
 in System Settings and restart the app.
