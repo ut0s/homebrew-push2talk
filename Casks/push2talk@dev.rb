@@ -1,6 +1,6 @@
 cask "push2talk@dev" do
-  version "2026.12.24.035234"
-  sha256 "a6f220886e86db4b7ff6a80025b507693a326bcd0c86798df207c2e4b288cee8"
+  version "2026.12.24.035353"
+  sha256 "c297d20aa87a3d29dcb1a7c99a5e8f36b9d270dbbde90c395982de98c10e305e"
 
   url "https://github.com/ut0s/homebrew-push2talk/releases/download/v#{version}/Push2Talk-#{version}.zip"
   name "Push2Talk@dev"
