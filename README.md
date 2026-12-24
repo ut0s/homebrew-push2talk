@@ -3,10 +3,12 @@
 macOS 13 or later. Hold right Option to start macOS Dictation; release to finish. Automatic Enter submission is optional and off by default.
 
 ```sh
-brew tap ut0s/push2talk
-brew install --cask push2talk
+brew install --cask ut0s/push2talk/push2talk
 open -a Push2Talk
 ```
+
+Use the full cask name: Homebrew then trusts only this cask
+(see [Tap Trust](https://docs.brew.sh/Tap-Trust)).
 
 Enable Dictation in System Settings → Keyboard and set its shortcut to right Command twice.
 Grant Push2Talk Accessibility permission and complete setup in the menu bar.
@@ -44,21 +46,22 @@ brew upgrade --cask push2talk
 ## Development builds
 
 `push2talk@dev` provides prerelease snapshots versioned by UTC build time
-(`YYYY.MM.DD.HHMMSS`). It installs the same Push2Talk.app and shares its settings,
-so uninstall the stable cask first:
+(`YYYY.MM.DD.HHMMSS`). It installs `Push2Talk@dev.app`, which can stay installed
+alongside the stable app:
 
 ```sh
-brew uninstall --cask push2talk
 brew install --cask ut0s/push2talk/push2talk@dev
+open -a "Push2Talk@dev"
 ```
+
+Only one of the two apps can run at a time; quit one before opening the other.
+Downloaded speech models are shared. Settings, permissions, and launch at login are
+separate, so set up Push2Talk@dev after installing it. For the first launch, follow the
+steps above with `/Applications/Push2Talk@dev.app`.
 
 Update with `brew update && brew upgrade --cask push2talk@dev`.
-To return to the stable version:
 
-```sh
-brew uninstall --cask push2talk@dev
-brew install --cask ut0s/push2talk/push2talk
-```
+## Permissions after an update
 
-If Accessibility permission stops working after an update, re-register Push2Talk
+If Accessibility permission stops working after an update, re-register the app
 in System Settings and restart the app.
